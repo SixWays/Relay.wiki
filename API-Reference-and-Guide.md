@@ -19,15 +19,15 @@ Adds a one-time listener.
 These listeners are removed after one Dispatch.  
 If `allowDuplicates` is `false`, checks whether this delegate is already a one-time listener. This is safer in most cases but introduces a (very small) overhead.
 
+**`void Dispatch(<variable arguments depending on generic type>)`**  
+Calls all persistent and one-time listeners with the given arguments. One-time listeners are removed after being called.
+
 **`bool RemoveListener(TDelegate listener)`**  
 Removes a persistent listener, if present.  
 Returns `true` if the listener was present (and removed).
 
 **`void RemoveAll(bool removePersistentListeners=true, bool removeOneTimeListeners=false)`**  
 Removes all persistent and/or one-time listeners.
-
-**`void Dispatch(<variable arguments depending on generic type>)`**  
-Calls all persistent and one-time listeners with the given arguments. One-time listeners are removed after being called.
 
 **`bool Contains(TDelegate listener)`**  
 Is this delegate already a persistent listener?  
