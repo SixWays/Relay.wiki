@@ -1,0 +1,1 @@
+Debug mode helps diagnose ["dangling" or "lapsed" listeners](https://en.wikipedia.org/wiki/Lapsed_listener_problem), a common garbage collection issue in event-driven architecture.
