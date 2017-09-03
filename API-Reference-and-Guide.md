@@ -3,7 +3,7 @@ All `Relay` classes derive from `RelayBase` and have identical functionality apa
 `Relay`s must be instantiated like any other class before use.
 
 ### Properties
-####uint listenerCount
+`uint listenerCount`  
 Returns the number of persistent delegates listening to this instance.
 
 `uint oneTimeListenerCount`  
