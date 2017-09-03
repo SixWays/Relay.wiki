@@ -1,4 +1,4 @@
-[[API Reference]]
+[[API Reference and Guide]]
 
 [[Debug mode]]
 
