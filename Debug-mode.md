@@ -3,7 +3,7 @@ Debug mode helps diagnose ["dangling" or "lapsed" listeners](https://en.wikipedi
 ### Usage
 To enable debug mode, define `SIGTRAP_RELAY_DBG`. Each `AddListener` call will be automatically tracked. `Relay.LogRelays()` returns a log of all relays (of all generic types) and their persistent listeners (one-time listeners are ignored), ordered by observer (the owner of the listener). Alternatively, `Relay.LogRelays(object observer)` returns a log for just one observer. A Unity menu item **[Relay/Log Listeners]** will print this to `Debug.Log`.
 
-Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a moderate CPU overhead on `RemoveListener` and `RemoveAllListeners`. Toggle `Relay.recordDebugData` to only log what you're interested in and not incur `AddListener` overhead. This still incurs the `RemoveListener` and `RemoveAllListeners` overhead.
+Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a moderate CPU overhead on `RemoveListener` and `RemoveAllListeners`. Toggle `Relay.recordDebugData` to only log what you're interested in and not incur `AddListener` overhead constantly. This still incurs the `RemoveListener` and `RemoveAllListeners` overhead.
 
 ### Example Output
 ```
