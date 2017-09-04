@@ -12,12 +12,12 @@ Returns the number of one-time delegates listening to this instance.
 ### Methods
 **`void AddListener(TDelegate listener, bool allowDuplicates=false)`**  
 Adds a persistent listener.  
-If `allowDuplicates` is `false`, checks whether this delegate is already a persistent listener. This is safer in most cases but introduces a (very small) overhead.
+If `allowDuplicates` is `false`, checks whether this delegate is already a persistent listener. This is safer in most cases but incurs a (very small) overhead.
 
 **`void AddOnce(TDelegate listener, bool allowDuplicates=false)`**  
 Adds a one-time listener.  
 These listeners are removed after one Dispatch.  
-If `allowDuplicates` is `false`, checks whether this delegate is already a one-time listener. This is safer in most cases but introduces a (very small) overhead.
+If `allowDuplicates` is `false`, checks whether this delegate is already a one-time listener. This is safer in most cases but incurs a (very small) overhead.
 
 **`void Dispatch(<variable arguments depending on generic type>)`**  
 Calls all persistent and one-time listeners with the given arguments. One-time listeners are removed after being called.
