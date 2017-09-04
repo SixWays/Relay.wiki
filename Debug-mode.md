@@ -23,8 +23,16 @@ Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a mode
      AddListener traces: (including for listeners which have since been removed!)
       [0]:
         MyClass::Start() (at Assets\MyClass.cs:13)
+1 current relay listeners for anonymous methods:
+  [0] Relay
+    Void <Start>m__0() (1 copies) 
+     AddListener traces: (including for listeners which have since been removed!)
+      [0]:
+        MyClass::Start() (at Assets\MyClass.cs:14)
 ```
 
-Output is ordered by observer > relay > listener. Note that there's no way to get the "name" of a `Relay` or which object "owns" it, as each `Relay` is just an object on the heap with no knowledge of which object declared it. To aid identification of which `Relay` is which, the full type of the `Relay` is printed and a stack trace is logged when `AddListener` is called (subsequent duplicate traces are ignored).  For instance in the above example, items 0 and 1 differ only by the line number on the stack trace.
+Output is ordered by observer > relay > listener. Note that there's no way to get the "name" of a `Relay` or which object "owns" it, as each `Relay` is just an object on the heap with no knowledge of which object declared it. To aid identification of which `Relay` is which, the full type of the `Relay` is printed and a stack trace is logged when `AddListener` is called (subsequent duplicate traces are ignored).  For instance in the above example, the first two items differ only by the line number on the stack trace.
 
-Note that the list of traces includes all `AddListener` calls for that relay and that delegate. There's no way to relate a specific `RemoveListener` call to a specific `AddListener` call, so all traces are retained unless there are no listeners left on the `Relay`. This complication will only arise with duplicate listeners.
+Trace lists include all `AddListener` calls for that relay and that delegate. There's no way to relate a specific `RemoveListener` call to a specific `AddListener` call, so all traces are retained unless there are no listeners left on the `Relay`. This complication will only arise with duplicate listeners.
+
+This is a running theme. It's impossible to relate anonymous methods / lambdas to the object that declared them (I could be wrong on that though), so they all get grouped together separately. Again, the stack trace should help identification. Also note the compiler-generated method name, which includes in `<>` the name of the method (but not the type) in which they were declared.
