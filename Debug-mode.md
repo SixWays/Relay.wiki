@@ -25,6 +25,6 @@ Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a mode
         MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:13)
 ```
 
-Output is ordered by observer > relay > listener. Note that there's no way to get the "name" of a Relay or which object "owns" it, as each Relay is just an object on the heap with no knowledge of which object declared it. To aid identification of which Relay is which, the full type of the Relay is printed and a stack trace is logged when AddListener is called (subsequent duplicate traces are ignored). 
+Output is ordered by observer > relay > listener. Note that there's no way to get the "name" of a `Relay` or which object "owns" it, as each `Relay` is just an object on the heap with no knowledge of which object declared it. To aid identification of which `Relay` is which, the full type of the `Relay` is printed and a stack trace is logged when `AddListener` is called (subsequent duplicate traces are ignored). 
 
-Note that the list of traces includes all AddListener calls for that relay and that delegate. There's no way to relate a specific RemoveListener call to a specific AddListener call, so all traces are retained unless there are no listeners left on the Relay. This complication will only arise with duplicate listeners.
+Note that the list of traces includes all `AddListener` calls for that relay and that delegate. There's no way to relate a specific `RemoveListener` call to a specific `AddListener` call, so all traces are retained unless there are no listeners left on the `Relay`. This complication will only arise with duplicate listeners.
