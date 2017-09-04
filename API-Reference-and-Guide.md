@@ -1,4 +1,4 @@
-All `Relay` classes derive from `RelayBase` and have identical functionality apart from the number of arguments listeners take. `Relay` uses `System.Action` as the delegate type, and is therefore limited to zero to four arguments. The type `TDelegate` in the API reference is `Action`, `Action<T>`, `Action<T,U>`, `Action<T,U,V>`, or `Action<T,U,V,W>`.
+All `Relay` classes derive from `RelayBase` and have identical functionality apart from the number of arguments listeners take. `Relay` uses `System.Action` as the delegate type, and therefore takes zero to four arguments. The type `TDelegate` in the API reference is `Action`, `Action<T>`, `Action<T,U>`, `Action<T,U,V>`, or `Action<T,U,V,W>`.
 
 `Relay`s must be instantiated like any other class before use.
 
