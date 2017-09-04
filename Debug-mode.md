@@ -31,7 +31,11 @@ Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a mode
         MyClass::Start() (at Assets\MyClass.cs:14)
 ```
 
-Output is ordered by observer > relay > listener. 
+Output is
+* Observer
+  * Relay
+    * Listener
+      * Relevant `AddListener` stacktraces
 
 Note that there's no way to get the "name" of a `Relay` or which object "owns" it, as each `Relay` is just an object on the heap with no knowledge of which object declared it*. To aid identification of which `Relay` is which, the full type of the `Relay` is printed and a stack trace is logged when `AddListener` is called (subsequent duplicate traces are ignored).  For instance in the above example, the first two items differ only by the line number on the stack trace.
 
