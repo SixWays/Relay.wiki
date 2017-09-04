@@ -45,4 +45,4 @@ This is a running theme. It's _also_ impossible to relate anonymous methods / la
 
 
 
-* I may at some point add stack trace logging to `Relay` constructors and include this in the output to really drill down into exactly which is which.
+*I may at some point add stack trace logging to `Relay` constructors and include this in the output to really drill down into exactly which is which.
