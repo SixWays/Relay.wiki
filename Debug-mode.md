@@ -12,17 +12,17 @@ Debug mode introduces crazy-big CPU and GC overhead on `AddListener`, and a mode
     Void MyMethod(Dictionary<Int32, Single>) (1 copies) 
      AddListener traces: (including for listeners which have since been removed!)
       [0]:
-        MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:11)
+        MyClass::Start() (at Assets\MyClass.cs:11)
   [1] Relay<Dictionary<Int32, Single>>
     Void MyMethod(Dictionary<Int32, Single>) (1 copies) 
      AddListener traces: (including for listeners which have since been removed!)
       [0]:
-        MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:12)
+        MyClass::Start() (at Assets\MyClass.cs:12)
   [2] Relay
     Void MyMethod2() (1 copies) 
      AddListener traces: (including for listeners which have since been removed!)
       [0]:
-        MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:13)
+        MyClass::Start() (at Assets\MyClass.cs:13)
 ```
 
 Output is ordered by observer > relay > listener. Note that there's no way to get the "name" of a `Relay` or which object "owns" it, as each `Relay` is just an object on the heap with no knowledge of which object declared it. To aid identification of which `Relay` is which, the full type of the `Relay` is printed and a stack trace is logged when `AddListener` is called (subsequent duplicate traces are ignored).  For instance in the above example, items 0 and 1 differ only by the line number on the stack trace.
