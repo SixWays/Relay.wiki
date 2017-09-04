@@ -5,8 +5,8 @@ Debug mode helps diagnose ["dangling" or "lapsed" listeners](https://en.wikipedi
  (1) Void MyMethod(Int32)
    AddListener traces: (including for listeners which have since been removed!)
      [0]:
-       MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:10)
+       MyClass::Start() (at Assets\MyClass.cs:10)
  (1) Void MyMethod2()
    AddListener traces: (including for listeners which have since been removed!)
      [0]:
-       MyClass::Start() (at C:\Users\Sigtrap\Documents\Unity\RelayProjectGit\Assets\MyClass.cs:11)```
+       MyClass::Start() (at Assets\MyClass.cs:11)```
