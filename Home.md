@@ -1,5 +1,7 @@
 [[API Reference and Guide]]
 
-[[Debug mode]]
+[[Advanced Features
 
-[[Unit tests]]
+[[Debug Mode]]
+
+[[Unit Tests]]
