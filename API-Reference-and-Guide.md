@@ -9,6 +9,9 @@ Returns the number of persistent delegates listening to this instance.
 **`uint oneTimeListenerCount`**  
 Returns the number of one-time delegates listening to this instance.
 
+**`IRelayLink link`**
+See [[Advanced Features]].
+
 ### Methods
 **`void AddListener(TDelegate listener, bool allowDuplicates=false)`**  
 Adds a persistent listener.  
