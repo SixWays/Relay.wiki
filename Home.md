@@ -1,6 +1,6 @@
 [[API Reference and Guide]]
 
-[[Advanced Features
+[[Advanced Features]]
 
 [[Debug Mode]]
 
