@@ -18,7 +18,7 @@ Get an IRelayLink object that wraps this Relay without allowing Dispatch. Provid
 Adds a persistent listener.  
 If `allowDuplicates` is `false`, checks whether this delegate is already a persistent listener. This is safer in most cases but incurs a (very small) overhead.
 
-**`IRelayBinding<TDelegate> BindListener(TDelegate listener, bool allowDuplicates=false)`** [*binding* branch]  
+**`IRelayBinding<TDelegate> BindListener(TDelegate listener, bool allowDuplicates=false)`**  
 Adds listener and creates a RelayBinding between the listener and the Relay. The RelayBinding can be used to enable/disable the listener.  
 *See [[Advanced Features]].*
 
