@@ -2,6 +2,38 @@ All `Relay` classes derive from `RelayBase` and have identical functionality apa
 
 `Relay`s must be instantiated like any other class before use.
 
+### Example Usage
+```C#
+using Sigtrap.Relays;
+public class RelayDispatchTest : MonoBehaviour {
+    // Type arguments are the arguments passed to listener methods
+    // Can have 0 - 4 arguments (for 0 just use Relay without type arguments)
+    public Relay<bool> onEnabled = new Relay<bool>();
+
+    void OnEnable(){
+        // Invokes any listeners on onEnabled relay, passing true as the argument
+        onEnabled.Dispatch(true);
+    }
+
+    void OnDisable(){
+        onEnabled.Dispatch(false);
+    }
+}
+
+public class RelayObserverTest : MonoBehaviour {
+    void Awake(){
+        // Add method OnEnabledHandler as a listener to onEnabled relay for RelayDispatchTest instance
+        GetComponent<RelayDispatchTest>().onEnabled.AddListener(OnEnabledHandler);
+    }
+
+    // Can be added as a listener to any Relay<bool>
+    // Private, protected or public methods can be used as listeners
+    void OnEnabledHandler(bool e){
+        // Do something
+    }
+}
+```
+
 ### Properties
 **`uint listenerCount`**  
 Returns the number of persistent delegates listening to this instance.
