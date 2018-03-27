@@ -5,6 +5,7 @@ All `Relay` classes derive from `RelayBase` and have identical functionality apa
 ### Example Usage
 ```C#
 using Sigtrap.Relays;
+
 public class RelayDispatchTest : MonoBehaviour {
     // Type arguments are the arguments passed to listener methods
     // Can have 0 - 4 arguments (for 0 just use Relay without type arguments)
