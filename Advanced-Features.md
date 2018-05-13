@@ -29,4 +29,4 @@ If false, calling `Enable(true)` will fail if the listener has already been adde
 How many persistent listeners does the bound Relay currently have?
 
 **`bool Enable(bool enable)`**  
-Enable or disable the listener on the bound Relay. Will fail (returning false) if trying to enable an already-enabled binding or vice versa.
+Enable or disable the listener on the bound Relay. Return value indicates *success*, not current state of `enabled`. Will fail (returning false) if trying to enable an already-enabled binding or vice versa.
