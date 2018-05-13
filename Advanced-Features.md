@@ -16,7 +16,7 @@ public IRelayLink<int> onMyEvent {get {return _onMyEvent.link;}}
 # IRelayBinding
 `Relay.BindListener()` adds a listener (exactly the same as AddListener) but also returns an IRelayBinding object which allows simple enabling/disabling of a listener on a `Relay`.
 
-Calling `Enabled(true)` adds the listener to the bound `Relay` and `Enabled(false)` removes it. This is convenient for situations where regular toggling of a listener is desired without having to keep a reference to the `Relay`.
+Calling `Enable(true)` adds the listener to the bound `Relay` and `Enable(false)` removes it. This is convenient for situations where regular toggling of a listener is desired without having to keep a reference to the `Relay`.
 
 ## API Reference
 **`bool enabled`**  
