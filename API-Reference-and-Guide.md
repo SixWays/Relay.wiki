@@ -32,6 +32,11 @@ public class RelayObserverTest : MonoBehaviour {
     void OnEnabledHandler(bool e){
         // Do something
     }
+
+    // Make sure to remove listener at end of lifetime to avoid leaks
+    void OnDestroy(){
+        GetComponent<RelayDispatchTest>().onEnabled.RemoveListener(OnEnabledHandler);
+    }
 }
 ```
 
