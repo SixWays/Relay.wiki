@@ -67,6 +67,10 @@ Calls all persistent and one-time listeners with the given arguments. One-time l
 Removes a persistent listener, if present.  
 Returns `true` if the listener was present (and removed).
 
+**`bool RemoveOnce(TDelegate listener)`**  
+Removes a listener added with AddOnce, if preset.  
+Returns `true` if the listener was present (and removed).  
+
 **`void RemoveAll(bool removePersistentListeners=true, bool removeOneTimeListeners=false)`**  
 Removes all persistent and/or one-time listeners.
 
