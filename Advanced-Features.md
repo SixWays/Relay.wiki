@@ -23,7 +23,7 @@ Calling `Enable(true)` adds the listener to the bound `Relay` and `Enable(false)
 Is the listener currently subscribed to the `Relay`?
 
 **`bool allowDuplicates`**  
-If false, calling `Enable(true)` will fail if the listener has already been added to the bound `Relay` *elsewhere*. Note that `Enable` will always fail (returning false) if trying to enable an already-enabled binding or vice versa.
+If false, calling `Enable(true)` will fail if the listener has already been added to the bound `Relay`. Note that `Enable` will always fail (returning false) if trying to enable an already-enabled binding or vice versa.
 
 **`uint listenerCount`**  
 How many persistent listeners does the bound Relay currently have?
