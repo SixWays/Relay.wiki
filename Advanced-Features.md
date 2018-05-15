@@ -18,7 +18,7 @@ public IRelayLink<int> onMyEvent {get {return _onMyEvent.link;}}
 
 Calling `Enable(true)` adds the listener to the bound `Relay` and `Enable(false)` removes it. This is convenient for situations where regular toggling of a listener is desired without having to keep a reference to the `Relay`.
 
-`IRelayBinding` doesn't reference the type of the `Relay` so all bindings are polymorphic. Therefore you can keep all bindings in, say, a single `List` and easily disable them all at once (for example in `OnDestroy()`).
+`IRelayBinding` doesn't reference the generic type of the `Relay` so all bindings are polymorphic. Therefore you can keep all bindings in, say, a single `List` and easily disable them all at once (for example in `OnDestroy()`).
 
 ## API Reference
 **`bool enabled`**  
